@@ -71,6 +71,11 @@ Mp2RSS 为开发者和团队提供长期稳定的内容 API，覆盖微信公众
 
 文档：https://mp2rss.bugcode.dev/docs/cli/
 
+## Bilibili 中文演示视频
+
+- 入门 · [Mp2RSS 在 WorkBuddy 中怎么使用？](https://www.bilibili.com/video/BV1mFyDznEfd/)
+- 实战 · [使用 WorkBuddy 开发自己的阅读工作台](https://www.bilibili.com/video/BV11PyDzmErk/)
+
 ## 定价与会员规则
 
 多档定价，各档功能权益完全一致（全部信息源、全部 Feed 格式、Open API、CLI），差异仅在订阅上限（公众号 + X 合并计算）。当前在售档位均为月付：
