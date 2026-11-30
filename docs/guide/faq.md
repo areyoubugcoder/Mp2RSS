@@ -1,12 +1,12 @@
 ---
-description: Mp2RSS 常见问题 —— 公众号订阅、Feed 格式、更新时效、Feed 密钥与计费规则
+description: Mp2RSS 内容 API 常见问题，涵盖公众号与 X 账号订阅、内容获取、更新时效、阅读器格式和 Feed Key。
 head:
   - - script
     - type: application/ld+json
     - >-
       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-      {"@type":"Question","name":"Mp2RSS 支持哪些信息源？","acceptedAnswer":{"@type":"Answer","text":"当前支持微信公众号（MP）与 X（Twitter）账号两类信息源；订阅、Feed 输出、Open API、CLI 都把两类源对齐为同一套语义。"}},
-      {"@type":"Question","name":"Mp2RSS 支持哪些 Feed 格式？","acceptedAnswer":{"@type":"Answer","text":"支持 RSS 2.0 / Atom 1.0 / JSON Feed 1.1 / OPML 2.0，不同格式之间内容保持一致。"}},
+      {"@type":"Question","name":"Mp2RSS 支持哪些信息源？","acceptedAnswer":{"@type":"Answer","text":"内容 API 提供已订阅的微信公众号文章、X 推文和 X 长文，返回结构化 JSON，也支持通过阅读器订阅更新。"}},
+      {"@type":"Question","name":"Mp2RSS 支持哪些 Feed 格式？","acceptedAnswer":{"@type":"Answer","text":"公众号文章支持 RSS、Atom 和 JSON Feed。按 X 账号订阅时，推文支持 RSS 和 Atom，长文支持 JSON Feed。订阅清单可导出为 OPML。"}},
       {"@type":"Question","name":"使用 Mp2RSS 需要微信账号吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。使用 GitHub / Google OAuth 登录即可，不必登录微信或扫码授权。"}},
       {"@type":"Question","name":"能从一篇公众号文章直接订阅整个公众号吗？","acceptedAnswer":{"@type":"Answer","text":"可以。在「添加订阅」里贴入任意一篇公众号文章的 URL，系统会反查识别其来源公众号并完成订阅。"}},
       {"@type":"Question","name":"公众号新文章多久会出现在 Feed 里？","acceptedAnswer":{"@type":"Answer","text":"系统周期性抓取信息源的新内容，从源站发布到 Feed 可见平均需要 2–3 小时。首次订阅不回溯历史文章，只收录订阅之后新发布的内容。"}},
@@ -31,7 +31,7 @@ head:
 
 ### Mp2RSS 现在支持哪些信息源？
 
-当前支持 **微信公众号（MP）** 与 **X（Twitter）账号** 两类信息源；订阅、Feed 输出、API、CLI 都把两类源对齐为同一套语义。
+内容 API 提供已订阅的微信公众号文章、X 推文和 X 长文，返回结构化 JSON，也支持通过阅读器订阅更新。
 
 ### 单个账户最多能订阅多少个信息源？
 
@@ -56,7 +56,7 @@ head:
 订阅 / 取消订阅 / Feed 输出的体验是一致的，但有两处差异：
 
 1. **业务键不同**：公众号用 `mpId`（整数），X 用 `xUserId`（字符串数字串）；
-2. **内容形态不同**：公众号只有「文章」一种形态；X 同时有「推文 (`posts`)」与「长文 (`articles`)」两种形态，Open API 各有对应端点，Feed 公开层也分 `/x-posts/` 与 `/x-articles/` 两个 path。
+2. **内容形态不同**：公众号只有「文章」一种形态；X 同时有「推文 (`posts`)」与「长文 (`articles`)」两种形态，Open API 各有对应端点，Feed 公开层也分 `/x-posts/` 与 `/x-article/` 两个 path。
 
 订阅配额、Feed 密钥共用同一套规则。
 
@@ -70,7 +70,7 @@ head:
 ### X 推文里的转推 / 引用 / 线程怎么呈现？
 
 - **Open API**（`GET /open-api/x/{xUserId}/posts`）返回 **结构化原始字段**：`retweetedPost` / `quotedPost` 为对象或 null，`threadPosts` 为数组；适合脚本与自定义渲染消费；
-- **Feed 公开层**（`/feed/{token}/{rss|atom|json}/x-posts/...`）返回**已渲染的 HTML 片段**，把转推 / 引用 / 线程合并到一条阅读单元里，方便阅读器直接呈现。
+- **Feed 公开层**（`/feed/{token}/{rss|atom}/x-posts/...`）返回**已渲染的 HTML 片段**，把转推 / 引用 / 线程合并到一条阅读单元里，方便阅读器直接呈现。
 
 两条线职责互不重叠 —— 程序读 Open API、人读 Feed。
 
@@ -78,16 +78,16 @@ head:
 
 ### Mp2RSS 支持哪些 Feed 格式？
 
-支持 **RSS 2.0 / Atom 1.0 / JSON Feed 1.1 / OPML 2.0**。你可以按需选择，不同格式之间内容保持一致。
+公众号文章支持 RSS、Atom 和 JSON Feed。按 X 账号订阅时，推文支持 RSS 和 Atom，长文支持 JSON Feed。订阅清单可导出为 OPML。
 
 ### 我能在阅读器里订阅"全部订阅合集"吗？
 
-可以。所有格式都提供 `/all` 变体（公众号 + X 合并按时间线展示）：
+可以。公众号文章与 X 长文可按发布时间聚合起来：
 - `/feed/<token>/rss/all`
 - `/feed/<token>/atom/all`
 - `/feed/<token>/json/all`
 
-粘贴到阅读器即可看到所有订阅信息源的统一时间线。
+选择阅读器支持的格式。要跟踪 X 推文，可以单独添加该账号的推文 Feed。
 
 ### OPML 怎么下载？
 

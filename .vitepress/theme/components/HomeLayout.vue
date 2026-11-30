@@ -6,13 +6,10 @@ import TypewriterRotator from './TypewriterRotator.vue';
 const { Layout } = DefaultTheme;
 
 const phrases = [
-  '公众号文章，变成你阅读器里的 RSS',
-  'X 推文与长文，进入你信任的阅读器',
-  '一处订阅，多端同步——公众号 + X 共用同一条 Feed',
-  '无需微信账号，OAuth 登录即可',
-  '脚本化订阅，Open API + CLI 双通道',
-  '把信任的信息源，从碎片化平台搬回阅读器',
-  '更多信息源，正在路上',
+  '按账号分页获取公众号文章、X 推文和长文',
+  '用 Feed Key 调用 API，获取结构化 JSON',
+  '把新内容同步到监测看板或 AI 知识库',
+  '也可以在 RSS 阅读器里跟踪更新',
 ];
 </script>
 

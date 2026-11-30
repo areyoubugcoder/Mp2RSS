@@ -1,6 +1,8 @@
 # Mp2RSS
 
-> Mp2RSS 是一个微信公众号文章数据服务：贴入任意一篇公众号文章链接即可订阅整个公众号，系统持续抓取后续新文章，沉淀为含 Markdown 正文的结构化文章数据，并以 RSS 2.0 / Atom 1.0 / JSON Feed 1.1 / OPML 2.0 标准 Feed、JSON Open API、CLI（mp2rss）与 AI Agent Skill 等多种形态交付，支撑舆情分析、投研报告、内容监测、高质量信息收集与个人内容阅读；同时支持订阅 X（Twitter）账号。Mp2RSS is a WeChat Official Account article data service — continuously collected, structured article data delivered as RSS / JSON Feed / JSON API for media monitoring, investment research, content pipelines, RSS readers, and AI agents.
+> Mp2RSS 为开发者和团队提供长期稳定的内容 API，覆盖微信公众号文章、X 推文和 X 长文。用户订阅需要跟踪的账号后，即可通过 API 持续获取结构化内容，接入自己的监测系统、数据分析工具或 AI 知识库。Mp2RSS 也支持通过 RSS 阅读器订阅更新。
+
+Mp2RSS gives developers and teams a stable API for ongoing access to articles from WeChat Official Accounts, X posts and long-form articles on X. Subscribe to the accounts you track, then use their structured content in monitoring systems, data analysis tools or AI knowledge bases. You can also follow updates in an RSS reader.
 
 关键事实：
 
@@ -9,15 +11,15 @@
 - 产品主站（注册 / 控制台）：https://mp2rss.bugcode.dev
 - 订阅方式：贴入任意一篇公众号文章 URL（https://mp.weixin.qq.com/s?...）反查并订阅整号；X 账号在 Web 控制台搜索后订阅
 - 更新时效：从公众号发文到 Feed / API 可见平均 2–3 小时；首次订阅不回溯历史文章
-- 文章数据附带 Markdown 正文，适合程序与 AI 消费
+- 公众号文章和 X 长文在正文可用时提供 Markdown，X 推文提供文本和媒体等字段。
 - 无需微信账号：GitHub / Google OAuth 登录即可使用
-- Feed 形态：单个信息源独立 Feed + 全部订阅合集 Feed（/feed/{token}/rss|atom|json/all），OPML 可导出
-- API 鉴权：Feed 密钥即 Bearer Token（Authorization: Bearer {feed_key}），控制台可一键重置
+- API 鉴权使用 Feed Key 作为 Bearer Token。按已订阅账号分页获取公众号文章、X 推文或 X 长文的 JSON。
+- 阅读器可使用单源订阅链接。聚合 Feed 包含公众号文章和 X 长文，X 推文按账号单独订阅。OPML 用于导出订阅清单。
 - 定价：月付三档 —— 49 元 / 50 订阅、99 元 / 100 订阅、399 元 / 400 订阅；功能权益全档一致，差异仅在订阅上限（公众号与 X 合并计算）
 
 ## 文档
 
-- [快速开始](https://mp2rss.bugcode.dev/docs/guide/quick-start): 登录、订阅公众号、复制 Feed 链接三步上手
+- [快速开始](https://mp2rss.bugcode.dev/docs/guide/quick-start): 订阅账号后通过 API 获取内容，或使用阅读器跟踪更新
 - [服务介绍](https://mp2rss.bugcode.dev/docs/guide/intro): 支持的信息源、核心流程与服务特点
 - [订阅管理](https://mp2rss.bugcode.dev/docs/guide/subscription): 公众号文章链接反查订阅的图文操作指引
 - [Open API](https://mp2rss.bugcode.dev/docs/api/): JSON 接口 —— 订阅列表（GET /open-api/subscriptions）、订阅 / 取消订阅公众号（POST / DELETE /open-api/subscriptions）、拉取公众号文章（GET /open-api/subscriptions/{mpId}/articles）、拉取 X 推文与长文（GET /open-api/x/{xUserId}/posts | /articles）

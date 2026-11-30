@@ -6,9 +6,9 @@ import { fileURLToPath } from "node:url";
 const legacyPreview = process.env.DOCS_BUILD_TARGET === "legacy";
 const base = legacyPreview ? "/Mp2RSS/" : "/docs/";
 const SITE_URL = legacyPreview ? "https://areyoubugcoder.github.io/Mp2RSS/" : "https://mp2rss.bugcode.dev/docs/";
-const SITE_TITLE = "Mp2RSS —— 微信公众号文章数据服务";
+const SITE_TITLE = "微信公众号与 X 内容 API 文档 · Mp2RSS";
 const SITE_DESCRIPTION =
-  "Mp2RSS 提供微信公众号文章数据服务：持续抓取公众号最新文章，沉淀为含 Markdown 正文的结构化数据，以 RSS / Atom / JSON Feed 与 Open API 多种形态交付，支撑舆情分析、投研报告、内容监测、高质量信息收集、个人内容阅读与 AI 工作流；亦支持订阅 X（Twitter）账号。";
+  "Mp2RSS 为开发者和团队提供长期稳定的内容 API。按订阅账号获取微信公众号文章、X 推文和 X 长文，用于内容监测、数据分析和 AI 知识库，也支持 RSS 阅读器订阅。";
 
 // 站点级结构化数据：让搜索引擎与 AI 抓取器明确「这是什么产品、卖什么、多少钱」
 const structuredData = JSON.stringify({
@@ -29,15 +29,13 @@ const structuredData = JSON.stringify({
       url: "https://mp2rss.bugcode.dev",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
-      description:
-        "微信公众号文章数据服务：贴入任意一篇公众号文章链接即可订阅整号，持续抓取新文章并沉淀为含 Markdown 正文的结构化数据，以 RSS 2.0 / Atom 1.0 / JSON Feed 1.1 / OPML 2.0、JSON Open API、CLI 与 AI Agent Skill 多种形态交付，支撑舆情分析、投研报告、内容监测、高质量信息收集与个人内容阅读。",
+      description: SITE_DESCRIPTION,
       featureList: [
-        "公众号文章链接反查订阅",
-        "RSS 2.0 / Atom 1.0 / JSON Feed 1.1 / OPML 2.0 全格式输出",
-        "Open API（JSON）订阅管理与文章拉取，文章含 Markdown 正文",
-        "mp2rss CLI 终端接入",
-        "AI Agent Skill 联动（Claude Code / Cursor 等）",
-        "X（Twitter）账号订阅",
+        "Open API 按订阅账号分页返回 JSON",
+        "持续收录微信公众号文章、X 推文和 X 长文",
+        "公众号文章链接识别与订阅管理",
+        "配套 CLI 与 AI Agent Skill",
+        "阅读器订阅与 OPML 清单导出",
       ],
       offers: [
         {
@@ -141,7 +139,7 @@ export default defineConfig({
       {
         name: "keywords",
         content:
-          "公众号文章数据, 公众号数据服务, 公众号文章 API, 公众号 RSS, 微信公众号转 RSS, 公众号文章抓取, 舆情分析数据源, 舆情监测, 投研数据, 内容监测, 公众号 JSON Feed, WeChat RSS, WeChat Official Account API, AI Agent 数据源, Mp2RSS",
+          "微信公众号文章 API, X 推文 API, X 长文 API, Twitter 数据接口, 结构化内容 API, 内容监测, AI 知识库数据源, RSS 订阅, Mp2RSS",
       },
     ],
     ["meta", { property: "og:type", content: "website" }],
